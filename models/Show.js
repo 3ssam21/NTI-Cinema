@@ -47,6 +47,31 @@ export class Show{
     freeCount(){
         return (this.rows*this.cols) - this.booked.size;
     }
+    //L5
+    findSeats(n){
+        let code = ""
+        let consecutive = false;
+        let arr = []
+        for(let x = 1; x <= this.rows; x++){
+            arr.length = 0;
+            for(let y = 1; y <= this.cols; y++){
+                code = seatCode(x-1, y-1)
+                if(this.isFree(code)){
+                    arr.push(code);
+                    consecutive = true;
+                }else{
+                    consecutive = false;
+                    arr.length = 0;
+                }
+                if (arr.length === n && consecutive === true){
+                //return `[${arr.join()}]`;
+                return arr;
+                }
+            }
+        }
+        //return `[${arr.join()}]`;
+        return arr;
+    }
 
     seatMap(){
         // Head Row   1 2 3 4
